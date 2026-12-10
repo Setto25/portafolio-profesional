@@ -6,20 +6,23 @@
 
 Se desarrolló una aplicación que reúne herramientas de consulta y cálculo orientadas al trabajo neonatal. Se incorporó un **vademécum con búsqueda por nombre** que organiza la información de cada medicamento en una ficha. Se comparte una base de interfaz y lógica entre Android y Windows, con persistencia local para parte del contenido.
 
-[Cómo se usa](#cómo-se-usa) · [Vademécum de medicamentos](#vademécum-de-medicamentos) · [Arquitectura y tecnologías](#arquitectura-y-tecnologías) · [Validación y estado](#validación-y-estado)
+[Propósito](#propósito) · [Funcionalidades principales](#funcionalidades-principales) · [Vademécum de medicamentos](#vademécum-de-medicamentos) · [Validación y estado](#validación-y-estado)
 
-## Qué problema aborda
+## Propósito
 
-La consulta de información y el uso de herramientas de cálculo plantean necesidades distintas. Las referencias requieren una presentación fácil de recorrer. Los cálculos requieren recibir entradas y devolver resultados de forma coherente. Se organiza cada tipo de tarea dentro de una navegación común.
+- **Apoyo a la seguridad clínica.** Se automatizan cálculos relacionados con la preparación y administración de medicamentos en recién nacidos para facilitar su verificación por el equipo de salud.
+- **Disponibilidad sin conexión.** Se diseñaron las calculadoras y la consulta del catálogo para funcionar en el dispositivo. Una vez configurada la aplicación y cargado el catálogo local, se puede consultar la información almacenada sin conexión a Internet.
+- **Eficiencia en la consulta.** Se reúnen calculadoras, fórmulas e información sobre preparación, administración y compatibilidad farmacológica. El buscador facilita encontrar la ficha correspondiente.
 
-## Cómo se usa
+## Funcionalidades principales
 
-| Recorrido | Trabajo desarrollado | Qué permite observar |
-| --- | --- | --- |
-| Seleccionar una herramienta | Navegación entre pantallas y componentes de interfaz | Se reutiliza la estructura de la aplicación al cambiar de función |
-| Consultar el vademécum | Filtro por nombre y ficha estructurada del medicamento | Se accede directamente a la preparación, administración, compatibilidad y monitorización |
-| Usar una herramienta de cálculo | Lógica de entrada y resultado, incluidos cálculos relativos a soluciones glucosadas | Se puede comprobar la lógica por separado de la pantalla |
-| Ejecutar en escritorio | Adaptaciones de ventana y arranque para Windows | Se mantiene una base común con ajustes propios de la plataforma |
+| Herramienta | Función |
+| --- | --- |
+| Concentración de soluciones | Se calcula la concentración resultante de una preparación a partir de los datos ingresados. |
+| Dilución de medicamentos | Se dispone de una herramienta de cálculo de dilución y de pasos de preparación en las fichas que los incluyen. |
+| Conversión de unidades | Se realizan conversiones entre gramos, miligramos y microgramos. |
+| Preparación de soluciones glucosadas | Se calculan volúmenes para preparar soluciones en distintas concentraciones. |
+| Vademécum neonatal | Se filtra el catálogo por nombre y se consulta la ficha del medicamento seleccionado. |
 
 ## Vademécum de medicamentos
 
