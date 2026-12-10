@@ -1,77 +1,55 @@
 # EVO 01 DS
 
-### Servicios conversacionales, memoria e integración con dispositivos
+### Prototipo conversacional con memoria e integración de dispositivos
 
-**Área:** software e integración de IA · **Tipo:** prototipo de servicios y clientes · **Estado:** en desarrollo
+**Python y FastAPI** · **Cliente Flutter para reloj** · **Integración MCP en revisión**
 
-EVO 01 DS explora la combinación de conversación con modelos de lenguaje, persistencia local y clientes asociados a dispositivos. El desarrollo distingue las pruebas del servicio de software de la comprobación física del hardware.
+Se desarrolla un prototipo que conecta un servicio conversacional con modelos de lenguaje, memoria local y clientes asociados a dispositivos. Se incorporan capacidades de [Hardware Framework](../hardware-framework/README.md) para organizar la integración sin perder el estado del proyecto consumidor.
 
-## Problema que aborda
+[Cómo funciona](#cómo-funciona) · [Arquitectura y tecnologías](#arquitectura-y-tecnologías) · [Decisiones técnicas](#decisiones-técnicas) · [Validación y estado](#validación-y-estado)
 
-Un asistente conectado a distintos clientes necesita mantener contexto, reconocer dispositivos y coordinar servicios externos y almacenamiento. La integración agrega requisitos de configuración, permisos, compatibilidad y validación.
+## Qué problema aborda
 
-El proyecto organiza estas responsabilidades mediante servicios y contratos de comunicación.
+Una conversación puede comenzar en un cliente y requerir contexto, acceso a un proveedor de modelos o una herramienta externa. Para mantener el control del flujo, se necesitan responsabilidades claras para el cliente, el servicio, la memoria y la identidad del dispositivo.
 
-## Objetivos
+Se prueban esas piezas en software antes de evaluar el recorrido completo con servicios externos y hardware. Así se puede comprobar el comportamiento del servicio y distinguir qué aspectos dependen del reloj o del montaje.
 
-- Mantener un flujo de conversación con persistencia local.
-- Separar la aplicación de los adaptadores de proveedores.
-- Incorporar identificación y vinculación de dispositivos.
-- Organizar contratos para herramientas e integraciones.
-- Verificar el software antes de atribuir funcionamiento al conjunto físico.
+## Cómo funciona
 
-## Componentes desarrollados
+1. **Iniciar una interacción.** Se recibe la solicitud desde un cliente de conversación. Se mantiene un cliente Flutter para el reloj.
+2. **Vincular un dispositivo.** Se relaciona la identidad del cliente con su acceso al servicio mediante los mecanismos de vinculación implementados.
+3. **Gestionar la conversación.** Se recupera el contexto persistido y se utiliza un adaptador para comunicarse con el proveedor del modelo.
+4. **Integrar herramientas.** Se utilizan contratos MCP para representar las capacidades disponibles y comprobar las llamadas en escenarios de prueba.
+5. **Revisar el recorrido.** Se comprueba por separado la respuesta del servicio, la persistencia y la integración con clientes.
 
-| Componente | Alcance |
-| --- | --- |
-| Conversación | Flujo de interacción y relación con proveedores de modelos |
-| Memoria | Persistencia de información conversacional en SQLite |
-| Servicios | API y modelos de datos para la comunicación |
-| Dispositivos | Identificación, vinculación y contratos de acceso |
-| Clientes | Código Flutter para un cliente de reloj |
-| Herramientas | Escenarios y contratos relacionados con MCP |
-| Calidad | Pruebas, verificación de tipos y revisión de estilo |
-
-## Arquitectura general
+## Arquitectura y tecnologías
 
 ![Arquitectura general de EVO 01 DS](../../assets/arquitectura-evo-01-ds.svg)
 
-Los clientes se relacionan con un servicio de conversación. Este coordina persistencia, adaptadores de proveedores y contratos de herramientas.
+| Componente | Tecnologías y alcance | Qué aporta |
+| --- | --- | --- |
+| Servicio conversacional | Python, FastAPI, Pydantic y HTTP | Se mantienen interfaces y datos de entrada estructurados |
+| Memoria | SQLite | Se conserva información conversacional entre interacciones |
+| Adaptadores de modelos | Integraciones previstas para Gemini y DeepSeek | Se separa la lógica de conversación de los detalles del proveedor |
+| Clientes | Flutter y código para reloj | Se puede trabajar en un canal distinto del servicio anfitrión |
+| Herramientas y dispositivos | MCP y contratos de vinculación | Se delimitan las funciones de cada integración |
+| Calidad | pytest, mypy y Ruff | Se comprueban comportamiento, tipos y estilo del software |
 
-EVO 01 DS adopta capacidades de [Hardware Framework](../hardware-framework/README.md) para organizar la integración de herramientas y dispositivos. La adopción conserva el servicio de conversación, la memoria SQLite y el cliente para reloj. Esa separación permite probar la integración del servicio en el anfitrión antes de llevarla al hardware.
+## Decisiones técnicas
 
-## Tecnologías
+La memoria, la conversación y el cliente de reloj se conservan al adoptar contratos de Hardware Framework. La integración se desarrolla en torno al servicio existente. Esto permite evolucionar las herramientas y sus interfaces con pruebas controladas antes de configurar un destino físico.
 
-| Área | Tecnologías |
+Se separan las comprobaciones con dobles de prueba de las pruebas que requieren proveedores reales. Con ello se puede repetir el recorrido local y localizar fallos en una capa antes de atribuirlos a servicios externos o al dispositivo.
+
+## Validación y estado
+
+| Área | Evidencia o trabajo pendiente |
 | --- | --- |
-| Servicios y modelos | Python, FastAPI y Pydantic |
-| Comunicación | APIs HTTP |
-| Persistencia | SQLite |
-| Clientes | Flutter |
-| Herramientas e integración | MCP |
-| Calidad | Pruebas automatizadas, análisis de tipos y revisión de estilo |
+| Software del anfitrión | La revisión local 24 registra **65 pruebas aprobadas**, además de comprobaciones con mypy y Ruff |
+| MCP | Se comprobó el piloto en software. La conexión real con servidores externos sobre HTTPS sigue pendiente |
+| Voz en reloj | Se dispone de trabajo previo. La revisión actual requiere revalidar la voz tras los últimos cambios |
+| Hardware | La integración física de ESP32 y las comprobaciones por dispositivo siguen pendientes |
 
-## Aporte profesional
-
-El desarrollo de Cristian Álamos Rojas comprende servicios de conversación, persistencia y contratos de comunicación. También aborda mecanismos para relacionar clientes y dispositivos con la aplicación.
-
-El proyecto representa experiencia en integración de componentes y en la documentación de límites entre software, servicios y hardware.
-
-## Estado y limitaciones
-
-La revisión local 24 registra **65 pruebas aprobadas en el anfitrión**, con comprobaciones de tipos y estilo. Esa evidencia cubre el software del prototipo. La conexión con un servidor MCP externo sobre HTTPS, las pruebas con proveedores reales y la revalidación de la voz en el reloj siguen pendientes.
-
-Una comprobación del servicio no demuestra por sí sola el funcionamiento del hardware. La compatibilidad con proveedores y servidores externos debe evaluarse en cada integración.
-
-## Evolución prevista
-
-- Consolidación de un entorno reproducible.
-- Revisión de transporte, configuración y permisos.
-- Pruebas de integración con servicios y dispositivos autorizados.
-- Preparación de ejemplos con información ficticia.
-
-## Código y ejecución
-
-El código completo permanece privado. Las conversaciones, los identificadores, las configuraciones y las herramientas internas no forman parte del portafolio de presentación.
+Se contribuyó al desarrollo de servicios, memoria y contratos de integración. Se mantienen privados el código, las conversaciones y la configuración de dispositivos.
 
 [Volver al portafolio](../../README.md)

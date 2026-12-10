@@ -1,38 +1,48 @@
 # Monitorización neonatal
 
-### Análisis exploratorio y preparación de series temporales fisiológicas
+### Investigación aplicada y preparación de series temporales fisiológicas
 
-**Estado** · Auditoría de datos y exploración inicial de una muestra realizadas. Revisión de cobertura y huecos en preparación.
+**EDA diagnóstico en curso** · **Python, DuckDB y JupyterLab** · **Modelado posterior**
 
-Cristian Álamos Rojas desarrolla una línea de investigación aplicada para estudiar información fisiológica neonatal y preparar herramientas de análisis. Los registros de monitorización pueden presentar períodos sin observaciones y diferencias en la forma en que se registran. Antes de entrenar un modelo, el proyecto busca entender qué parte de la información se puede comparar y qué cambios introduce la preparación de los datos.
+Se estudia información fisiológica neonatal y se preparan herramientas para explorar y procesar registros temporales. El trabajo se encuentra en la fase de análisis exploratorio de datos, o **EDA**, que orienta la limpieza y la construcción del pipeline.
+
+[Flujo de trabajo](#flujo-de-trabajo) · [Tecnologías y ventajas](#tecnologías-y-ventajas) · [Validación y estado](#validación-y-estado) · [Aporte profesional](#aporte-profesional)
+
+## Qué problema aborda
+
+Los registros de monitorización pueden contener períodos sin observaciones, diferencias de adquisición y valores que requieren revisión. Esas características afectan qué datos se pueden comparar y qué significado se puede atribuir a las salidas de un modelo. Se documentan antes de definir reglas de preparación.
 
 ## Flujo de trabajo
 
-| Etapa | Qué aporta | Avance |
+| Etapa | Pregunta que se comprueba | Avance |
 | --- | --- | --- |
-| EDA diagnóstico | Explora registros originales para identificar valores faltantes, huecos y diferencias en la adquisición | Primera exploración ejecutada. El cuaderno de cobertura y huecos está preparado para su ejecución |
-| Reglas de limpieza y prueba en una muestra | Permite probar transformaciones y revisar qué información se conserva o se pierde | Hay un ensayo de remuestreo en una muestra. La revisión de las reglas y el pipeline completo siguen en desarrollo |
-| Partición y preparación reproducible | Separa pacientes entre conjuntos y aplica reglas documentadas de preparación | Implementación y pruebas de separación pendientes |
-| Comprobación posterior a la limpieza | Compara la cobertura, los huecos y la distribución de los datos antes y después del procesamiento | Prevista para los conjuntos de desarrollo |
-| EDA poblacional | Estudia patrones y diferencias dentro del conjunto de entrenamiento ya preparado | Previsto tras verificar el pipeline |
-| Entrenamiento y evaluación | Permite comparar métodos sobre particiones definidas | Etapa posterior |
+| EDA diagnóstico | ¿Qué cobertura tienen los registros originales y dónde aparecen huecos? | Hay una primera exploración de muestra ejecutada. El cuaderno de cobertura y huecos está preparado para su ejecución |
+| Ensayo de limpieza | ¿Qué cambia al probar una regla de preparación? | Se ensayó el remuestreo sobre una muestra. La revisión de las reglas sigue en curso |
+| Partición y preparación reproducible | ¿Se pueden aplicar las reglas de forma consistente manteniendo a cada paciente en una sola partición? | Se planifica trasladar las transformaciones a módulos y comprobar la separación con pruebas |
+| Comprobación posterior | ¿Qué pasó con la cobertura, los huecos y la distribución al aplicar las reglas? | Se prevé comparar el antes y después en los conjuntos de desarrollo |
+| EDA poblacional | ¿Qué patrones aparecen en los datos de entrenamiento ya preparados? | Se realizará después de comprobar el pipeline |
+| Modelado y evaluación | ¿Qué desempeño alcanza el enfoque seleccionado? | Se realizará en una etapa posterior, con el conjunto de prueba reservado para la evaluación final |
 
-El análisis exploratorio de datos, o **EDA**, se realiza con preguntas distintas según la etapa. La primera exploración sirve para diseñar reglas de limpieza. La comprobación posterior muestra qué efecto tuvieron esas reglas. El EDA poblacional estudia patrones con el conjunto de entrenamiento preparado. El conjunto de prueba se reserva para la evaluación final.
+Se vuelve a explorar después de limpiar porque las reglas pueden conservar, modificar o excluir observaciones. Primero se comprueba el efecto de las reglas. Luego se exploran patrones sobre la partición de entrenamiento. Si la comprobación detecta un efecto indeseado, se revisa la regla y se repite el control.
 
-## Herramientas y ventajas
+## Tecnologías y ventajas
 
-| Tecnología | Uso en el proyecto |
-| --- | --- |
-| Python y pandas | Lectura, transformación y análisis de registros |
-| PyArrow y Parquet | Acceso a archivos por columnas para seleccionar la información necesaria |
-| DuckDB | Consultas sobre archivos Parquet para auditar datos sin cargar todos los registros en memoria |
-| JupyterLab, Matplotlib y Seaborn | Exploración de muestras y comparación visual |
-| uv, pytest y Ruff | Entorno reproducible, pruebas y comprobaciones de estilo |
+| Tecnología | Uso | Ventaja práctica |
+| --- | --- | --- |
+| Python y pandas | Transformación y análisis de registros | Se expresan las reglas como pasos que se pueden revisar y repetir |
+| PyArrow y Parquet | Lectura de archivos por columnas | Se trabaja con las variables que requiere cada análisis |
+| DuckDB | Consultas sobre archivos Parquet | Se auditan registros sin cargar el conjunto completo en memoria |
+| JupyterLab, Matplotlib y Seaborn | Exploración y comparación visual | Se inspeccionan muestras y transformaciones junto con sus salidas |
+| uv, pytest y Ruff | Gestión del entorno, pruebas y control de estilo | Se prepara el paso desde el cuaderno a un proceso reproducible |
 
-Los cuadernos permiten inspeccionar pasos y sus salidas. Trasladar las transformaciones acordadas a módulos de Python permitirá repetirlas sobre el conjunto de desarrollo y comprobarlas con pruebas. Las redes convolucionales para series temporales forman parte de la etapa posterior de modelado.
+## Validación y estado
 
-## Aporte profesional y alcance
+Se registró la ejecución de un primer cuaderno exploratorio y se dispone de herramientas de auditoría. El siguiente paso es ejecutar el cuaderno de cobertura y huecos, revisar las reglas de limpieza y trasladar las transformaciones acordadas a código comprobable.
 
-El trabajo reúne experiencia neonatal, auditoría de datos y diseño de un flujo reproducible de preparación y evaluación. El proyecto se encuentra en la fase de EDA diagnóstico y preparación de la limpieza. Los datos, los criterios específicos de transformación y los resultados inéditos se conservan en la documentación privada de investigación.
+Se prevé estudiar redes convolucionales para series temporales en la fase de modelado. El proyecto se documenta como investigación en curso. Los registros, las fuentes de datos, los parámetros de preparación y los resultados inéditos se mantienen privados.
+
+## Aporte profesional
+
+Se combinan la experiencia neonatal, la auditoría de datos y el diseño de un flujo reproducible. Se aporta criterio clínico para formular preguntas de exploración y distinguir la calidad del registro de su posible interpretación.
 
 [Volver al portafolio](../../README.md)

@@ -4,9 +4,11 @@
 
 **Matrón · Desarrollo de software · Inteligencia artificial aplicada a la salud**
 
-Cristian Álamos Rojas combina más de 15 años de experiencia en salud pública y atención neonatal con formación en informática, desarrollo de software y Machine Learning. Su trayectoria vincula el conocimiento del trabajo clínico con el análisis de requisitos, la construcción de aplicaciones y la mejora de procesos.
+Se combinan más de 15 años de experiencia en salud pública y atención neonatal con formación en informática, desarrollo de software y Machine Learning. Se aplica el conocimiento del trabajo clínico al análisis de requisitos, la construcción de aplicaciones y la mejora de procesos.
 
 Este portafolio presenta una selección de desarrollos y líneas de investigación. Las fichas describen el problema, el aporte profesional, las tecnologías y el estado del trabajo. Las de software explican sus funciones y su arquitectura general. Los repositorios de desarrollo y los materiales de investigación se mantienen privados.
+
+[Proyectos de software](#proyectos-de-software) · [Investigación y desarrollo en curso](#investigación-y-desarrollo-en-curso) · [Perfil técnico](#perfil-técnico) · [Formación y experiencia](#formación-y-experiencia)
 
 ## Proyectos de software
 
@@ -57,7 +59,7 @@ La experiencia aplicada y el alcance de cada tecnología se describen en las fic
 - **Técnico de Nivel Superior en Informática**, IACC, 2025.
 - **Matrón y Licenciado en Obstetricia y Puericultura**, Universidad de Chile, 2009.
 
-Su trabajo se apoya en la colaboración interdisciplinaria, la responsabilidad, la adaptación al cambio y la mejora continua. El conocimiento clínico aporta contexto para identificar necesidades, revisar requisitos y comunicar decisiones técnicas.
+Se trabaja con equipos interdisciplinarios y se incorporan la responsabilidad, la adaptación al cambio y la mejora continua al desarrollo. El conocimiento clínico aporta contexto para identificar necesidades, revisar requisitos y comunicar decisiones técnicas.
 
 ## Alcance de la presentación
 

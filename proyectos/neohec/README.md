@@ -1,80 +1,55 @@
 # NeoHec
 
-### Plataforma de documentación, capacitación y gestión clínica
+### Plataforma web para documentación, capacitación y gestión de recursos
 
-**Área:** desarrollo web aplicado a salud · **Tipo:** aplicación web · **Estado:** módulos desarrollados
+**Aplicación desarrollada** · **Next.js, TypeScript y PostgreSQL** · **Contexto neonatal**
 
-NeoHec organiza documentación de trabajo, actividades de capacitación y recursos de una unidad neonatal. El proyecto conecta necesidades del equipo asistencial con el desarrollo de interfaces, servicios de servidor y persistencia de información.
+Se desarrolló una aplicación web para organizar documentos de trabajo, gestionar actividades de capacitación y registrar movimientos de insumos. El proyecto se realizó en el contexto de la práctica profesional de nivel técnico de Informática en IACC.
 
-Fue desarrollado en el contexto de la práctica profesional de nivel técnico de Informática en IACC.
+[Cómo se usa](#cómo-se-usa) · [Arquitectura y tecnologías](#arquitectura-y-tecnologías) · [Decisiones técnicas](#decisiones-técnicas) · [Validación y estado](#validación-y-estado)
 
-## Problema que aborda
+## Qué problema aborda
 
-Los equipos clínicos utilizan protocolos, manuales, materiales de formación y otros recursos que necesitan una organización clara. La capacitación también requiere relacionar contenidos, actividades y resultados.
+En una unidad clínica circulan protocolos, manuales, plantillas y materiales de capacitación. Cada tipo de contenido requiere una forma de consulta y actualización, y una evaluación requiere relacionar la asignación, el intento y su resultado. Se diseñó una aplicación con recorridos específicos para esas tareas y para la gestión de recursos.
 
-NeoHec aborda estas necesidades mediante una aplicación que reúne funciones de consulta, administración de contenidos y evaluación. El alcance descrito corresponde al software desarrollado; su impacto en el trabajo asistencial no se presenta como un resultado cuantificado.
+## Cómo se usa
 
-## Objetivos
+| Recorrido | Funciones desarrolladas | Resultado del flujo |
+| --- | --- | --- |
+| Consultar documentación | Protocolos, biblioteca, manuales, libros, videos y plantillas | Se localiza material por tipo y categoría |
+| Realizar una evaluación | Cuestionarios, asignaciones e intentos | Se registra el resultado asociado a la actividad |
+| Administrar contenidos | Gestión de documentos, usuarios y roles | Se mantienen los contenidos y las funciones de administración en el mismo entorno |
+| Revisar actividad | Eventos de acceso y navegación | Se dispone de registros para examinar acciones de la plataforma |
+| Gestionar recursos | Insumos, movimientos y funciones de sincronización | Se da seguimiento al inventario desde el módulo correspondiente |
 
-- Organizar contenidos y documentos de consulta.
-- Facilitar actividades de capacitación y evaluación.
-- Mantener información de usuarios y funciones de administración.
-- Incorporar herramientas para gestionar recursos de la unidad.
-- Relacionar la interfaz con una persistencia estructurada.
+En un recorrido de capacitación se publica material, se asigna un cuestionario y se consulta el resultado de un intento. Esa relación permite revisar la actividad desde la asignación hasta el registro final.
 
-## Módulos desarrollados
-
-| Módulo | Funciones verificadas |
-| --- | --- |
-| Documentación | Organización de protocolos, manuales, libros y plantillas |
-| Recursos de formación | Gestión de materiales y contenidos audiovisuales |
-| Evaluación | Cuestionarios, asignaciones, intentos y resultados |
-| Usuarios | Gestión de usuarios y roles dentro de la aplicación |
-| Seguimiento de actividad | Registro de eventos de acceso y navegación |
-| Recursos de la unidad | Funciones de insumos, movimientos e integración de información |
-
-El recorrido de capacitación vincula la asignación de un cuestionario con el intento y la consulta de su resultado. La biblioteca clínica organiza documentos por tipos y categorías. La gestión de recursos registra movimientos de insumos y contempla su sincronización con otro sistema. Los tres flujos comparten la aplicación y mantienen responsabilidades diferenciadas.
-
-## Arquitectura general
+## Arquitectura y tecnologías
 
 ![Arquitectura general de NeoHec](../../assets/arquitectura-neohec.svg)
 
-Next.js organiza la interfaz y las funciones de servidor. Prisma relaciona la aplicación con PostgreSQL, mientras el manejo de documentos y medios utiliza almacenamiento compatible con S3.
+| Capa | Tecnologías | Qué se resuelve |
+| --- | --- | --- |
+| Interfaz | Next.js, React, TypeScript y Tailwind CSS | Se organizan pantallas de consulta, administración y evaluación |
+| Estado de interfaz | Zustand | Se comparte estado entre componentes que participan en un recorrido |
+| Servicios | Rutas de servidor de Next.js | Se conectan las acciones de interfaz con contenidos, usuarios y recursos |
+| Persistencia | Prisma y PostgreSQL | Se mantienen relaciones entre documentos, asignaciones, intentos y otros registros |
+| Archivos y medios | Almacenamiento compatible con S3 | Se gestionan archivos y medios por separado de sus metadatos |
 
-Zustand gestiona estado de interfaz, mientras PostgreSQL conserva usuarios, relaciones y registros. Separar los archivos de sus metadatos permite administrar documentos y medios con un servicio de almacenamiento compatible con S3.
+## Decisiones técnicas
 
-## Tecnologías
+- **Separación de archivos y metadatos.** Se conservan en PostgreSQL la clasificación y los vínculos entre registros. Los documentos y medios se gestionan en almacenamiento de objetos.
+- **Seguimiento del aprendizaje.** Se modelan por separado los cuestionarios, su asignación y las respuestas de cada intento. Esto permite consultar resultados sin reemplazar la definición del cuestionario.
+- **Integración de inventario.** Se considera un flujo de sincronización para incorporar información desde otro sistema. Las conexiones operativas se mantienen en el entorno de desarrollo.
 
-| Área | Tecnologías |
-| --- | --- |
-| Aplicación web | Next.js, React y TypeScript |
-| Interfaz | Tailwind CSS |
-| Estado de interfaz | Zustand |
-| Acceso a datos | Prisma |
-| Base de datos | PostgreSQL |
-| Documentos y medios | Almacenamiento compatible con S3 |
+## Validación y estado
+
+Se verificaron en el código las pantallas y rutas de biblioteca, protocolos, cuestionarios, asignaciones, resultados, auditoría e insumos. La revisión permite describir el alcance funcional. La evaluación del impacto en tiempos, capacitación o resultados asistenciales se mantiene como trabajo posterior.
+
+Para preparar una demostración se requiere un entorno con datos ficticios y una configuración revisada de base de datos, almacenamiento y permisos. Los documentos institucionales y la configuración operativa se mantienen en el repositorio privado.
 
 ## Aporte profesional
 
-Cristian Álamos Rojas abordó el análisis de necesidades clínicas y el desarrollo de la solución informática. La experiencia neonatal permitió situar la organización de contenidos y la capacitación en su contexto de uso.
-
-El proyecto representa trabajo en interfaces, modelado de información, integración entre componentes y documentación de una aplicación con varias áreas funcionales.
-
-## Estado y limitaciones
-
-La aplicación cuenta con módulos desarrollados. La preparación de una versión distribuible requiere completar la revisión de configuración, permisos, contenido institucional y condiciones de reproducción.
-
-La presencia de usuarios y roles en el código no se presenta como una auditoría de seguridad. Tampoco se atribuyen ahorros de tiempo, mejoras de aprendizaje ni resultados clínicos medidos.
-
-## Evolución prevista
-
-- Preparación de una demostración con información ficticia.
-- Revisión de autenticación, autorización y configuración por entorno.
-- Mejora de instrucciones de instalación y mantenimiento.
-- Ampliación de pruebas sobre los flujos de capacitación y gestión.
-
-## Código y ejecución
-
-El código, las configuraciones y los materiales institucionales se mantienen privados. Las instrucciones de instalación corresponden al repositorio de desarrollo y requieren un entorno de prueba autorizado.
+Se realizó el análisis de necesidades, el diseño de recorridos y el desarrollo de componentes de interfaz, servicios y datos. Se utilizó la experiencia neonatal para definir qué tipo de información necesita consultar el equipo y cómo se organiza el seguimiento de la capacitación.
 
 [Volver al portafolio](../../README.md)

@@ -4,7 +4,7 @@
 
 **30 skills en la revisión local** · **Creación y actualización por CLI** · **Evaluación de calidad y consumo de tokens**
 
-Cristian Álamos Rojas desarrolla un framework para sostener el trabajo con agentes de programación a lo largo de un proyecto. La plantilla aporta reglas, memoria operativa y un catálogo de capacidades. La CLI administra su incorporación y actualización. Los validadores comprueban contratos, documentación y pruebas, y los evaluadores comparan la calidad y el costo de diferentes formas de entregar contexto al agente.
+Se desarrolla un framework para sostener el trabajo con agentes de programación a lo largo de un proyecto. La plantilla aporta reglas, memoria operativa y un catálogo de capacidades. La CLI administra su incorporación y actualización. Los validadores comprueban contratos, documentación y pruebas, y los evaluadores comparan la calidad y el costo de diferentes formas de entregar contexto al agente.
 
 [Flujo de trabajo](#cómo-se-usa) · [Catálogo](#catálogo-de-capacidades) · [Evaluación de tokens](#optimización-de-contexto-y-consumo-de-tokens) · [Validación y estado](#validación-y-estado)
 
@@ -85,6 +85,6 @@ python scripts/actualizar_proyecto.py ./proyecto-existente --solo-verificar
 
 La rama principal de GitHub contiene **24 skills**. Las 30 corresponden a la revisión local que también se describe en esta ficha. El núcleo utiliza Python, Git, JSON y Markdown. Los escenarios de integración añaden tecnologías como Next.js, PostgreSQL, Flutter y el SDK de MCP según el caso.
 
-El aporte de Cristian Álamos Rojas abarca el diseño de la plantilla, la CLI, los controles de actualización y cierre y los ensayos de evaluación. El manual de operación, la implementación y las skills se conservan en el repositorio de desarrollo. La redistribución de recursos de terceros requiere resolver sus atribuciones.
+Se contribuyó al diseño de la plantilla, al desarrollo de la CLI, a los controles de actualización y cierre y a los ensayos de evaluación. El manual de operación, la implementación y las skills se conservan en el repositorio de desarrollo. La redistribución de recursos de terceros requiere resolver sus atribuciones.
 
 [Volver al portafolio](../../README.md)

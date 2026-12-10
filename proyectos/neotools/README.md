@@ -1,76 +1,53 @@
 # NeoTools
 
-### Herramientas de consulta y cálculo neonatal con Flutter
+### Herramientas de consulta y cálculo neonatal para Android y Windows
 
-**Área:** desarrollo multiplataforma · **Plataformas:** Android y Windows · **Estado:** aplicación existente
+**Desarrollo multiplataforma** · **Flutter y Dart** · **Persistencia local con ObjectBox**
 
-NeoTools reúne herramientas de consulta y cálculo orientadas al contexto neonatal. La aplicación utiliza Flutter para compartir componentes de interfaz y lógica entre plataformas, junto con persistencia local para parte de la información.
+Se desarrolló una aplicación que reúne herramientas de consulta y cálculo orientadas al trabajo neonatal. Se comparte una base de interfaz y lógica entre Android y Windows, con persistencia local para parte del contenido.
 
-## Problema que aborda
+[Cómo se usa](#cómo-se-usa) · [Arquitectura y tecnologías](#arquitectura-y-tecnologías) · [Decisiones técnicas](#decisiones-técnicas) · [Validación y estado](#validación-y-estado)
 
-El trabajo neonatal utiliza referencias y cálculos que requieren una presentación clara y coherente. El proyecto explora la organización de esas herramientas en una aplicación con navegación común y adaptación a dispositivos móviles y de escritorio.
+## Qué problema aborda
 
-La presentación del desarrollo de software se mantiene separada de la validación clínica de sus contenidos y cálculos.
+La consulta de información y el uso de herramientas de cálculo plantean necesidades distintas. Las referencias requieren una presentación fácil de recorrer. Los cálculos requieren recibir entradas y devolver resultados de forma coherente. Se organiza cada tipo de tarea dentro de una navegación común.
 
-## Objetivos
+## Cómo se usa
 
-- Integrar herramientas de consulta y cálculo en una interfaz común.
-- Mantener una organización consistente de vistas y navegación.
-- Relacionar la lógica de las herramientas con el estado de la aplicación.
-- Incorporar almacenamiento local y adaptación entre plataformas.
+| Recorrido | Trabajo desarrollado | Qué permite observar |
+| --- | --- | --- |
+| Seleccionar una herramienta | Navegación entre pantallas y componentes de interfaz | Se reutiliza la estructura de la aplicación al cambiar de función |
+| Consultar medicamentos | Vistas y componentes vinculados a un catálogo | Se distingue la presentación del mantenimiento del contenido |
+| Usar una herramienta de cálculo | Lógica de entrada y resultado, incluidos cálculos relativos a soluciones glucosadas | Se puede comprobar la lógica por separado de la pantalla |
+| Ejecutar en escritorio | Adaptaciones de ventana y arranque para Windows | Se mantiene una base común con ajustes propios de la plataforma |
 
-## Componentes desarrollados
+De forma complementaria, se desarrollan utilidades en Python para normalizar el catálogo, registrar las fuentes y controlar las ediciones. La incorporación de ese trabajo a la aplicación requiere comprobar la integración y los permisos de uso.
 
-| Componente | Alcance |
-| --- | --- |
-| Navegación | Organización de vistas y acceso a las herramientas |
-| Consulta | Componentes para presentar información de medicamentos |
-| Cálculos | Lógica de herramientas, incluyendo preparación de soluciones glucosadas |
-| Estado | Coordinación entre interfaz y datos mediante Provider |
-| Persistencia | Almacenamiento local con ObjectBox |
-| Escritorio | Adaptaciones de la aplicación para Windows |
-
-El código también contiene pruebas relacionadas con cálculos. Su existencia representa evidencia de desarrollo y no una certificación de los resultados para uso asistencial.
-
-## Arquitectura general
+## Arquitectura y tecnologías
 
 ![Arquitectura general de NeoTools](../../assets/arquitectura-neotools.svg)
 
-Las vistas de Flutter se relacionan con el estado de la aplicación. La lógica de las herramientas y la persistencia local se organizan como responsabilidades diferenciadas.
+| Componente | Tecnología | Qué aporta |
+| --- | --- | --- |
+| Vistas y navegación | Flutter y Dart | Se comparten componentes de interfaz y lógica entre los dos destinos |
+| Estado de aplicación | Provider | Se relacionan las vistas, el contenido y los valores de las herramientas |
+| Persistencia | ObjectBox | Se conserva información local para consulta en la aplicación |
+| Adaptación de escritorio | Gestión de ventanas | Se ajusta el comportamiento al entorno Windows |
 
-Flutter permite compartir la base de interfaz y lógica. Provider conecta las vistas con el estado y ObjectBox proporciona persistencia local. Existe además un trabajo separado de normalización y revisión del catálogo que registra sus fuentes y cambios. Su incorporación a la aplicación requiere comprobar la integración y los permisos de uso del contenido.
+## Decisiones técnicas
 
-## Tecnologías
+- **Código compartido entre plataformas.** Se centralizan vistas y comportamiento común. Se mantienen ajustes de escritorio en los puntos que lo requieren.
+- **Persistencia en el dispositivo.** Se maneja parte de la información con ObjectBox. Esto permite desarrollar recorridos locales sin incorporar un servidor como requisito de toda consulta.
+- **Trazabilidad del catálogo.** Se mantienen fuentes y cambios en el trabajo de normalización. La revisión de un contenido puede seguir su procedencia antes de incorporarlo a la distribución.
 
-| Área | Tecnologías |
-| --- | --- |
-| Aplicación e interfaz | Flutter y Dart |
-| Gestión de estado | Provider |
-| Persistencia local | ObjectBox |
-| Adaptación de escritorio | Herramientas de integración de ventanas |
-| Destinos de desarrollo | Android y Windows |
+## Validación y estado
+
+Se verificó la presencia de pruebas relacionadas con cálculos de glucosados. Son comprobaciones de software. La vigencia del catálogo y la validez de las herramientas para uso asistencial requieren evaluación independiente.
+
+Para reproducir una instalación se necesita el catálogo que importa la aplicación y la documentación del requisito de arranque específico de Windows. Una versión demostrativa puede construirse con contenido ficticio o autorizado y casos de prueba independientes.
 
 ## Aporte profesional
 
-El desarrollo de Cristian Álamos Rojas integra conocimiento del trabajo neonatal, organización de información y programación de interfaces y herramientas.
-
-El proyecto representa experiencia en el mantenimiento de una aplicación multiplataforma y en la relación entre presentación, lógica, estado y almacenamiento.
-
-## Estado y limitaciones
-
-Existe código para los dos destinos. Una instalación nueva requiere el componente de catálogo que importa la aplicación y documentar un requisito de arranque específico de Windows. Las pruebas existentes cubren parte de la lógica de cálculo.
-
-El catálogo necesita fuentes, vigencia y permisos de redistribución verificables. Las herramientas requieren una evaluación independiente antes de atribuirles un uso clínico validado.
-
-## Evolución prevista
-
-- Preparación de un catálogo de demostración autorizado.
-- Mejora de instrucciones de construcción y ejecución.
-- Revisión de los requisitos específicos de Windows.
-- Ampliación de las pruebas de cálculo con casos independientes.
-
-## Código y ejecución
-
-La aplicación completa se mantiene en un repositorio privado. El portafolio documenta sus componentes y estado; una distribución ejecutable requiere revisar previamente los contenidos y su configuración.
+Se integró la experiencia neonatal con la organización del contenido, el diseño de interfaces y la programación de herramientas. El código, el catálogo y las reglas de cálculo permanecen en repositorios privados.
 
 [Volver al portafolio](../../README.md)
