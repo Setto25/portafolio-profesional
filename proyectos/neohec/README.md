@@ -1,28 +1,32 @@
 # NeoHec
 
-### Plataforma web para documentación, capacitación y gestión de recursos
+### Plataforma de gestión y capacitación para cuidados intensivos neonatales
 
 **Aplicación desarrollada** · **Next.js, TypeScript y PostgreSQL** · **Contexto neonatal**
 
-Se desarrolló una aplicación web para organizar documentos de trabajo, gestionar actividades de capacitación y registrar movimientos de insumos. El proyecto se realizó en el contexto de la práctica profesional de nivel técnico de Informática en IACC.
+Se desarrolló NeoHec para una Unidad de Cuidados Intensivos Neonatales (UCIN). Se integran en una plataforma web la consulta de protocolos, la biblioteca digital, la formación del equipo, la preparación de documentos para impresión y la gestión de insumos. El proyecto se realizó en el contexto de la práctica profesional de nivel técnico de Informática en IACC.
 
-[Cómo se usa](#cómo-se-usa) · [Arquitectura y tecnologías](#arquitectura-y-tecnologías) · [Decisiones técnicas](#decisiones-técnicas) · [Validación y estado](#validación-y-estado)
+[Propósito](#propósito) · [Funcionalidades principales](#funcionalidades-principales) · [Arquitectura y tecnologías](#arquitectura-y-tecnologías) · [Validación y estado](#validación-y-estado)
 
-## Qué problema aborda
+## Propósito
 
-En una unidad clínica circulan protocolos, manuales, plantillas y materiales de capacitación. Cada tipo de contenido requiere una forma de consulta y actualización, y una evaluación requiere relacionar la asignación, el intento y su resultado. Se diseñó una aplicación con recorridos específicos para esas tareas y para la gestión de recursos.
+- **Centralizar el conocimiento clínico.** Se organizan protocolos, guías, manuales y materiales de formación en un espacio de consulta. Se busca reducir la dispersión de documentos entre correos, carpetas y fuentes informales.
+- **Apoyar la inducción y la capacitación.** Se publican contenidos por categoría y tema, se asignan cuestionarios y se consultan resultados. Se establece un recorrido para quienes se incorporan a la unidad y para la formación continua.
+- **Facilitar la autogestión.** Desde la plataforma se pueden administrar usuarios, categorías y contenidos según el rol asignado.
+- **Agilizar tareas operativas.** Se preparan conjuntos de plantillas para imprimir y se gestionan movimientos y ajustes de stock en el módulo de insumos.
 
-## Cómo se usa
+## Funcionalidades principales
 
-| Recorrido | Funciones desarrolladas | Resultado del flujo |
-| --- | --- | --- |
-| Consultar documentación | Protocolos, biblioteca, manuales, libros, videos y plantillas | Se localiza material por tipo y categoría |
-| Realizar una evaluación | Cuestionarios, asignaciones e intentos | Se registra el resultado asociado a la actividad |
-| Administrar contenidos | Gestión de documentos, usuarios y roles | Se mantienen los contenidos y las funciones de administración en el mismo entorno |
-| Revisar actividad | Eventos de acceso y navegación | Se dispone de registros para examinar acciones de la plataforma |
-| Gestionar recursos | Insumos, movimientos y funciones de sincronización | Se da seguimiento al inventario desde el módulo correspondiente |
+| Módulo | Qué se puede hacer |
+| --- | --- |
+| Protocolos neonatales y biblioteca | Se consultan protocolos, documentos PDF, libros y manuales de equipos organizados por tipo y categoría. |
+| Capacitación | Se presentan recursos y videos por categoría y tema para la inducción y actualización del equipo. |
+| Evaluaciones | Se preparan cuestionarios, se asignan a usuarios y se consultan intentos y resultados. |
+| Plantillas de documentos | Se seleccionan varias plantillas, se combinan sus páginas en un solo PDF y se abre el conjunto para imprimirlo. |
+| Insumos y stock | Se consultan y registran movimientos y se gestionan ajustes de stock. Se dispone de un flujo de sincronización con el sistema de gestión de insumos del recinto. |
+| Usuarios, contenidos y auditoría | Se administran cuentas y roles y se consultan registros de acceso y navegación. |
 
-En un recorrido de capacitación se publica material, se asigna un cuestionario y se consulta el resultado de un intento. Esa relación permite revisar la actividad desde la asignación hasta el registro final.
+En un recorrido de capacitación se publica el material, se asigna un cuestionario y se consulta el resultado del intento. Para preparar documentación de uso habitual se seleccionan las plantillas desde la aplicación y se genera un único PDF para la impresión.
 
 ## Arquitectura y tecnologías
 
@@ -35,16 +39,17 @@ En un recorrido de capacitación se publica material, se asigna un cuestionario 
 | Servicios | Rutas de servidor de Next.js | Se conectan las acciones de interfaz con contenidos, usuarios y recursos |
 | Persistencia | Prisma y PostgreSQL | Se mantienen relaciones entre documentos, asignaciones, intentos y otros registros |
 | Archivos y medios | Almacenamiento compatible con S3 | Se gestionan archivos y medios por separado de sus metadatos |
+| Impresión por lotes | pdf-lib | Se combinan las páginas de las plantillas seleccionadas en un solo archivo PDF |
 
 ## Decisiones técnicas
 
 - **Separación de archivos y metadatos.** Se conservan en PostgreSQL la clasificación y los vínculos entre registros. Los documentos y medios se gestionan en almacenamiento de objetos.
 - **Seguimiento del aprendizaje.** Se modelan por separado los cuestionarios, su asignación y las respuestas de cada intento. Esto permite consultar resultados sin reemplazar la definición del cuestionario.
-- **Integración de inventario.** Se considera un flujo de sincronización para incorporar información desde otro sistema. Las conexiones operativas se mantienen en el entorno de desarrollo.
+- **Integración de inventario.** Se separa la recepción de información del sistema de insumos de su consulta y del registro de movimientos en la aplicación. La ejecución del flujo de sincronización depende de la configuración y del acceso a la red institucional.
 
 ## Validación y estado
 
-Se verificaron en el código las pantallas y rutas de biblioteca, protocolos, cuestionarios, asignaciones, resultados, auditoría e insumos. La revisión permite describir el alcance funcional. La evaluación del impacto en tiempos, capacitación o resultados asistenciales se mantiene como trabajo posterior.
+Se verificaron en el código las pantallas y rutas de biblioteca, protocolos, capacitación, cuestionarios, asignaciones, resultados, auditoría e insumos. También se verificó el flujo que reúne las plantillas seleccionadas en un solo archivo. La medición del impacto en tiempos de trabajo y capacitación se mantiene como trabajo posterior.
 
 Para preparar una demostración se requiere un entorno con datos ficticios y una configuración revisada de base de datos, almacenamiento y permisos. Los documentos institucionales y la configuración operativa se mantienen en el repositorio privado.
 
