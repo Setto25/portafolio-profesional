@@ -38,7 +38,7 @@ El código también contiene pruebas relacionadas con cálculos. Su existencia r
 
 Las vistas de Flutter se relacionan con el estado de la aplicación. La lógica de las herramientas y la persistencia local se organizan como responsabilidades diferenciadas.
 
-El esquema describe la estructura general. Las reglas de cálculo y el contenido farmacológico no se distribuyen en el portafolio.
+Flutter permite compartir la base de interfaz y lógica. Provider conecta las vistas con el estado y ObjectBox proporciona persistencia local. Existe además un trabajo separado de normalización y revisión del catálogo que registra sus fuentes y cambios. Su incorporación a la aplicación requiere comprobar la integración y los permisos de uso del contenido.
 
 ## Tecnologías
 
@@ -58,7 +58,7 @@ El proyecto representa experiencia en el mantenimiento de una aplicación multip
 
 ## Estado y limitaciones
 
-Existe código de la aplicación y de sus herramientas. La preparación de una instalación reproducible requiere revisar componentes de contenido, generación y configuración.
+Existe código para los dos destinos. Una instalación nueva requiere el componente de catálogo que importa la aplicación y documentar un requisito de arranque específico de Windows. Las pruebas existentes cubren parte de la lógica de cálculo.
 
 El catálogo necesita fuentes, vigencia y permisos de redistribución verificables. Las herramientas requieren una evaluación independiente antes de atribuirles un uso clínico validado.
 

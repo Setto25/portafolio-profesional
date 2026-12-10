@@ -1,76 +1,49 @@
 # Agent Framework
 
-### Herramientas para organizar desarrollo con agentes de inteligencia artificial
+### Framework en Python para crear, mantener y evaluar proyectos con agentes de IA
 
-**Área:** herramientas de ingeniería de software · **Tecnología principal:** Python · **Estado:** desarrollo iterativo
+**Estado** · Desarrollo iterativo con 30 skills en la revisión local y 24 en la rama principal de GitHub.
 
-Agent Framework estructura instrucciones, capacidades seleccionables, documentación y comprobaciones para proyectos que utilizan agentes de programación. Su propósito es mantener un proceso de trabajo trazable durante la creación y evolución de proyectos.
+Cristian Álamos Rojas desarrolla un framework que combina una plantilla distribuible, una CLI para administrarla y herramientas para medir el desempeño de los agentes. La plantilla proporciona instrucciones, contexto de proyecto y capacidades reutilizables. La CLI permite incorporar cambios a proyectos existentes y detectar archivos que el equipo modificó por su cuenta.
 
-## Problema que aborda
+## Catálogo de capacidades
 
-La reutilización de instrucciones entre proyectos puede producir diferencias de configuración, referencias desactualizadas o pérdida de personalizaciones. Las actualizaciones también necesitan distinguir los componentes administrados de los cambios realizados dentro de cada proyecto.
+| Área | Ejemplos del catálogo local | Qué aporta al desarrollo |
+| --- | --- | --- |
+| Inicio y continuidad | Iniciar proyectos, cerrar módulos, registrar lecciones y ejecutar pruebas de extremo a extremo | Mantiene decisiones, estado y comprobaciones disponibles entre sesiones |
+| Uso de contexto y diagnóstico | Optimizar contexto, diagnosticar tareas, depurar y evaluar agentes | Ayuda a localizar información pertinente y a conservar evidencia de los fallos |
+| Desarrollo web | Next.js, React, TypeScript, persistencia con Prisma y flujos de autenticación | Reúne guías para desarrollar y revisar aplicaciones web |
+| Aplicaciones móviles | Diseño de interfaces, estado, animaciones y rendimiento en Flutter | Cubre decisiones de interfaz y comportamiento en aplicaciones móviles |
+| APIs y firmware | FastAPI, desarrollo de firmware ESP32 y diagnóstico de hardware | Ofrece guías específicas para servicios y sistemas embebidos |
+| IA e integración | RAG local, ajuste fino, coordinación de agentes y desarrollo de servidores MCP | Reúne prácticas para diseñar y evaluar integraciones con modelos y herramientas |
 
-El framework aborda estas condiciones mediante herramientas operativas, contratos y comprobaciones documentadas.
+El catálogo agrupa guías y recursos por tarea. Cada proyecto activa las capacidades que necesita. Las guías de RAG, ajuste fino y firmware orientan la implementación del proyecto consumidor.
 
-## Objetivos
+## Optimización de contexto y consumo de tokens
 
-- Facilitar la creación de proyectos con una estructura conocida.
-- Organizar skills y capacidades según las necesidades del desarrollo.
-- Mantener contratos entre archivos, herramientas y documentación.
-- Apoyar actualizaciones controladas y revisión de conflictos.
-- Conservar evidencia de las comprobaciones realizadas.
+La skill **Optimizar contexto** carga referencias de manera progresiva, reutiliza las lecturas vigentes y conserva un resumen de decisiones, rutas y pruebas. Cuando la tarea requiere exploración, un script de Python puede construir un índice local con coincidencias y fragmentos acotados. **Diagnosticar tarea** complementa ese mecanismo al ejecutar comprobaciones locales y organizar los fallos antes de entregar contexto al agente.
 
-## Capacidades desarrolladas
+La evaluación compara variantes bajo la misma rúbrica y registra tokens, uso de herramientas y cumplimiento de la tarea. Hay adaptadores de evaluación para Gemini, Anthropic y Qwen.
 
-| Capacidad | Alcance |
-| --- | --- |
-| Catálogo | Organización y consulta de skills disponibles |
-| Creación de proyectos | Herramientas para preparar estructuras y configuraciones |
-| Actualización | Revisión de archivos administrados y detección de conflictos |
-| Validación | Comprobaciones de contratos, dependencias y referencias |
-| Documentación | Registro de estado, decisiones y cierre de tareas |
-| Integración | Guías y ejemplos relacionados con servidores MCP |
+| Prueba registrada con Gemini sobre un proyecto web de prueba | Referencia | Índice y herramientas de búsqueda y lectura |
+| --- | ---: | ---: |
+| Ejecuciones completadas | 5 de 5 | 5 de 5 |
+| Tokens de entrada y salida acumulados | 900.941 | 606.283 |
 
-## Arquitectura general
+La reducción fue de **32,71 % en ese escenario**. El resultado corresponde a la combinación del índice, la búsqueda y la lectura eficiente. Otras pruebas con tareas cortas registraron mayor consumo al agregar instrucciones, por lo que el framework selecciona el modo de trabajo según la necesidad de exploración.
 
-![Arquitectura general de Agent Framework](../../assets/arquitectura-agent-framework.svg)
+## Arquitectura y mantenimiento
 
-Un catálogo y una plantilla aportan los componentes de base. Las herramientas de línea de comandos preparan o actualizan proyectos consumidores, que conservan su propio estado y documentación.
+![Organización general de Agent Framework](../../assets/arquitectura-agent-framework.svg)
 
-Los validadores revisan condiciones de coherencia y cierre. El esquema resume responsabilidades, sin distribuir instrucciones internas ni contenido de las skills.
+La CLI crea proyectos desde una plantilla y registra la versión de origen y los archivos administrados. Al actualizar, compara huellas para detectar cambios locales y permite revisar conflictos. Los validadores comprueban contratos y referencias de documentación. Una comprobación de cierre reúne el estado de la tarea, los cambios y la evidencia de las pruebas.
 
-## Tecnologías y prácticas
+**Tecnologías** · Python, Git, JSON, Markdown, pruebas automatizadas y MCP. El framework incluye adaptadores de instrucciones para distintos entornos de agentes.
 
-| Área | Tecnologías o prácticas |
-| --- | --- |
-| Herramientas operativas | Python y línea de comandos |
-| Contratos | Configuración estructurada y comprobaciones |
-| Documentación | Markdown, estado de proyecto y registros |
-| Versionado | Git |
-| Calidad | Pruebas y validadores |
-| Integración de herramientas | Contratos y escenarios MCP |
+## Aporte profesional y estado
 
-## Aporte profesional
+El trabajo de Cristian Álamos Rojas abarca el catálogo de capacidades, la automatización de creación y actualización, las comprobaciones de cierre y la evaluación de agentes. El valor del framework está en reunir prácticas repetibles de desarrollo con herramientas para comprobar qué información llega al agente y qué resultado entrega.
 
-El trabajo de Cristian Álamos Rojas se orienta a la organización del proceso de desarrollo, la construcción de herramientas operativas y la revisión de relaciones entre componentes.
-
-El proyecto representa experiencia en automatización, mantenimiento, documentación y diseño de procesos verificables.
-
-## Estado y limitaciones
-
-El framework continúa en desarrollo. El comportamiento y la compatibilidad dependen de cada versión, agente y entorno.
-
-La presencia de una guía o un ejemplo no implica compatibilidad automática con todos los proveedores. Los componentes y sus atribuciones requieren revisión antes de una distribución. No se publican indicadores de productividad o ahorro de recursos sin una evaluación que los sustente.
-
-## Evolución prevista
-
-- Consolidación de versiones reproducibles.
-- Mejora de la documentación de compatibilidad y actualización.
-- Revisión de procedencia y permisos por componente.
-- Evaluación de integraciones en entornos controlados.
-
-## Código y ejecución
-
-La plantilla, las skills y las herramientas completas permanecen privadas. Este repositorio presenta su propósito y estructura general; una muestra adicional requiere selección y revisión previa.
+La revisión local y la rama de GitHub corresponden a distintos estados del desarrollo. Las plantillas y los recursos de terceros se mantienen privados mientras se verifica su procedencia y sus permisos de redistribución.
 
 [Volver al portafolio](../../README.md)

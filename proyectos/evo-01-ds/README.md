@@ -38,7 +38,7 @@ El proyecto organiza estas responsabilidades mediante servicios y contratos de c
 
 Los clientes se relacionan con un servicio de conversación. Este coordina persistencia, adaptadores de proveedores y contratos de herramientas.
 
-El esquema describe las interfaces de integración. La comprobación con dispositivos y servicios externos forma parte de etapas específicas de validación.
+EVO 01 DS adopta capacidades de [Hardware Framework](../hardware-framework/README.md) para organizar la integración de herramientas y dispositivos. La adopción conserva el servicio de conversación, la memoria SQLite y el cliente para reloj. Esa separación permite probar la integración del servicio en el anfitrión antes de llevarla al hardware.
 
 ## Tecnologías
 
@@ -59,7 +59,7 @@ El proyecto representa experiencia en integración de componentes y en la docume
 
 ## Estado y limitaciones
 
-Existe desarrollo de software y evidencia interna de pruebas. La integración física completa y la validación en dispositivos continúan en desarrollo.
+La revisión local 24 registra **65 pruebas aprobadas en el anfitrión**, con comprobaciones de tipos y estilo. Esa evidencia cubre el software del prototipo. La conexión con un servidor MCP externo sobre HTTPS, las pruebas con proveedores reales y la revalidación de la voz en el reloj siguen pendientes.
 
 Una comprobación del servicio no demuestra por sí sola el funcionamiento del hardware. La compatibilidad con proveedores y servidores externos debe evaluarse en cada integración.
 

@@ -6,7 +6,7 @@
 
 Cristian Álamos Rojas combina más de 15 años de experiencia en salud pública y atención neonatal con formación en informática, desarrollo de software y Machine Learning. Su trayectoria vincula el conocimiento del trabajo clínico con el análisis de requisitos, la construcción de aplicaciones y la mejora de procesos.
 
-Este portafolio presenta una selección de desarrollos y líneas de investigación. Cada README desarrolla el problema, los objetivos, las funciones, la arquitectura general, las tecnologías, el aporte profesional y el estado del trabajo. Las descripciones distinguen aplicaciones, prototipos y trabajo en curso. Los repositorios de desarrollo y los materiales de investigación se mantienen privados.
+Este portafolio presenta una selección de desarrollos y líneas de investigación. Las fichas describen el problema, el aporte profesional, las tecnologías y el estado del trabajo. Las de software explican sus funciones y su arquitectura general. Los repositorios de desarrollo y los materiales de investigación se mantienen privados.
 
 ## Proyectos de software
 
@@ -15,7 +15,8 @@ Este portafolio presenta una selección de desarrollos y líneas de investigaci�
 | [ARPI](proyectos/arpi/README.md) | Aplicación web y API de apoyo a la revisión y seguimiento de interconsultas; IA y recuperación documental | Prototipo desarrollado en equipo |
 | [NeoHec](proyectos/neohec/README.md) | Gestión de documentación, capacitación y recursos clínicos con Next.js y PostgreSQL | Aplicación desarrollada |
 | [NeoTools](proyectos/neotools/README.md) | Herramientas de consulta y cálculo neonatal con Flutter y persistencia local | Desarrollo multiplataforma |
-| [Agent Framework](proyectos/agent-framework/README.md) | Herramientas en Python para organizar proyectos, skills, validaciones y contratos MCP | Desarrollo iterativo |
+| [Agent Framework](proyectos/agent-framework/README.md) | Catálogo de skills, creación y actualización de proyectos, evaluación de agentes y optimización de contexto | Desarrollo iterativo |
+| [Hardware Framework](proyectos/hardware-framework/README.md) | Diseño guiado, simulación y contratos para prototipos conectados | Distribución candidata verificada en el anfitrión |
 | [EVO 01 DS](proyectos/evo-01-ds/README.md) | Servicios conversacionales, memoria local e integración con clientes y dispositivos | Prototipo en desarrollo |
 
 ## Investigación y desarrollo en curso
@@ -23,7 +24,7 @@ Este portafolio presenta una selección de desarrollos y líneas de investigaci�
 Estas presentaciones se limitan al ámbito de trabajo y las competencias involucradas. La metodología, los experimentos y los materiales inéditos permanecen reservados.
 
 - **[TET-Carina](proyectos/tet-carina/README.md):** investigación aplicada y desarrollo de software en visión computacional para el contexto neonatal.
-- **[Monitorización neonatal](proyectos/monitorizacion-neonatal/README.md):** investigación y preparación de herramientas para analizar información fisiológica neonatal.
+- **[Monitorización neonatal](proyectos/monitorizacion-neonatal/README.md):** EDA diagnóstico y preparación reproducible de series temporales fisiológicas.
 
 ## Organización del portafolio
 

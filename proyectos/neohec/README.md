@@ -33,7 +33,7 @@ NeoHec aborda estas necesidades mediante una aplicación que reúne funciones de
 | Seguimiento de actividad | Registro de eventos de acceso y navegación |
 | Recursos de la unidad | Funciones de insumos, movimientos e integración de información |
 
-Estos módulos permiten describir un desarrollo web con varias áreas funcionales, desde la presentación de contenidos hasta su administración y almacenamiento.
+El recorrido de capacitación vincula la asignación de un cuestionario con el intento y la consulta de su resultado. La biblioteca clínica organiza documentos por tipos y categorías. La gestión de recursos registra movimientos de insumos y contempla su sincronización con otro sistema. Los tres flujos comparten la aplicación y mantienen responsabilidades diferenciadas.
 
 ## Arquitectura general
 
@@ -41,7 +41,7 @@ Estos módulos permiten describir un desarrollo web con varias áreas funcionale
 
 Next.js organiza la interfaz y las funciones de servidor. Prisma relaciona la aplicación con PostgreSQL, mientras el manejo de documentos y medios utiliza almacenamiento compatible con S3.
 
-La gestión del estado de interfaz y la persistencia cumplen responsabilidades distintas. Las configuraciones y conexiones operativas no forman parte de esta presentación.
+Zustand gestiona estado de interfaz, mientras PostgreSQL conserva usuarios, relaciones y registros. Separar los archivos de sus metadatos permite administrar documentos y medios con un servicio de almacenamiento compatible con S3.
 
 ## Tecnologías
 

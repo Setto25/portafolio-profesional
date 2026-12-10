@@ -26,7 +26,7 @@ El proyecto se orienta a apoyar ese trabajo: organizar la información, facilita
 | --- | --- |
 | Gestión de interconsultas | Registro, consulta y revisión de información del proceso |
 | Revisión asistida | Apoyo para identificar antecedentes faltantes y revisar la pertinencia de la derivación |
-| Orientación clínica | Sugerencias que aportan contexto para la revisión profesional |
+| Orientación de la derivación | Sugerencias sobre diagnósticos, especialidad y centro, para revisión del profesional |
 | Recuperación documental | Incorporación de información de referencia institucional mediante RAG |
 | Seguimiento del paciente | Consulta de estado, notificaciones y respuestas relacionadas con indicaciones y citas |
 | Trazabilidad | Registro de acciones y servicios de administración del prototipo |
@@ -39,7 +39,7 @@ El contacto con pacientes se articuló mediante una aplicación Android y servic
 
 La interfaz web y el canal móvil se relacionan con una API que concentra los flujos de la aplicación. La persistencia mantiene la información del prototipo y el componente de IA utiliza documentación de referencia como contexto.
 
-El esquema representa las responsabilidades principales. Los protocolos institucionales, las reglas internas y los detalles del procesamiento permanecen privados.
+La búsqueda léxica ayuda a recuperar términos y abreviaturas del dominio. La búsqueda semántica complementa esa recuperación cuando la consulta utiliza otra formulación. El prototipo incorpora fragmentos de protocolos institucionales y solicita referencias para que el profesional pueda revisar su origen. Un trabajo local posterior registró ajuste fino del modelo de embeddings para terminología clínica. Su aporte al desempeño queda pendiente de evaluación comparativa.
 
 ## Tecnologías
 
@@ -48,7 +48,7 @@ El esquema representa las responsabilidades principales. Los protocolos instituc
 | Interfaz web | Next.js, React y TypeScript |
 | Servicios | Python y FastAPI |
 | Persistencia | SQLAlchemy y SQLite |
-| IA y recuperación | Integración de modelos de lenguaje, embeddings y RAG |
+| IA y recuperación | Claude, Sentence Transformers y recuperación híbrida léxica y semántica |
 | Canal de pacientes | Aplicación Android y servicios de seguimiento |
 
 ## Aporte profesional
@@ -61,7 +61,7 @@ La autoría del proyecto corresponde al equipo. La presentación distingue la co
 
 ARPI se presenta como un prototipo de software. Las sugerencias requieren revisión profesional y no sustituyen la decisión del clínico. La recuperación de documentación no garantiza por sí sola la corrección de cada respuesta.
 
-Los siguientes pasos incluyen evaluación con casos autorizados, revisión de permisos, fortalecimiento de la trazabilidad y preparación de una demostración controlada. No se atribuyen validación clínica, certificación ni mejoras asistenciales cuantificadas.
+La evaluación con casos autorizados, la revisión de permisos y una demostración controlada son pasos previstos. El prototipo carece de validación clínica documentada. La interoperabilidad HL7 FHIR se consideró como línea futura y las referencias a NCh-ISO 13485 corresponden a planificación.
 
 ## Código y ejecución
 

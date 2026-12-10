@@ -14,7 +14,7 @@ El proyecto aborda esa relación desde la ingeniería de software y la visión c
 
 ## Objetivo de desarrollo
 
-El objetivo es preparar y desarrollar un prototipo que integre procesamiento de información visual y una presentación comprensible para revisión profesional.
+El objetivo es desarrollar una aplicación experimental que incorpore redes neuronales convolucionales para apoyar la revisión de radiografías neonatales. El entrenamiento de la CNN y su integración en el prototipo forman parte del desarrollo previsto.
 
 La investigación bibliográfica fundamenta las decisiones del desarrollo. Forma parte de la base técnica del proyecto y acompaña la preparación de la solución informática.
 
@@ -30,13 +30,13 @@ La investigación bibliográfica fundamenta las decisiones del desarrollo. Forma
 
 ## Tecnologías y competencias
 
-La línea de trabajo se relaciona con Python, visión computacional, aprendizaje profundo, pruebas de software y organización reproducible del desarrollo.
+El entorno de desarrollo utiliza Python 3.11, uv, pytest y Ruff. Las CNN forman parte del objetivo de modelado. Esta estructura permite preparar y verificar el software antes de incorporar el entrenamiento y la evaluación del modelo.
 
 El aporte profesional comprende análisis de requisitos, revisión de antecedentes, evaluación de recursos y trazabilidad de decisiones.
 
 ## Estado del proyecto
 
-La fundamentación y la arquitectura se encuentran documentadas. La disponibilidad inicial de recursos fue revisada; el desarrollo, el entrenamiento y la evaluación continúan como etapas por completar.
+La revisión inicial de factibilidad confirmó, según lo informado por Cristian Álamos Rojas, la disponibilidad de imágenes para el estudio. La fundamentación y el diseño de arquitectura están documentados. La preparación de los datos, el entrenamiento y la evaluación siguen como etapas por completar.
 
 La preparación de una solución ampliable se considera dentro del trabajo de ingeniería, sin presentar esa ampliación como una funcionalidad implementada.
 

@@ -1,57 +1,38 @@
 # Monitorización neonatal
 
-### Investigación y desarrollo para el análisis de información fisiológica
+### Análisis exploratorio y preparación de series temporales fisiológicas
 
-**Área:** análisis de datos en salud · **Tipo:** investigación aplicada · **Estado:** en curso
+**Estado** · Auditoría de datos y exploración inicial de una muestra realizadas. Revisión de cobertura y huecos en preparación.
 
-Esta línea de trabajo de Cristian Álamos Rojas relaciona la experiencia neonatal con el análisis de información fisiológica y la preparación de herramientas informáticas para su estudio.
+Cristian Álamos Rojas desarrolla una línea de investigación aplicada para estudiar información fisiológica neonatal y preparar herramientas de análisis. Los registros de monitorización pueden presentar períodos sin observaciones y diferencias en la forma en que se registran. Antes de entrenar un modelo, el proyecto busca entender qué parte de la información se puede comparar y qué cambios introduce la preparación de los datos.
 
-## Contexto y problema
+## Flujo de trabajo
 
-Los registros fisiológicos describen información que cambia a lo largo del tiempo. Su análisis requiere revisar la calidad, la continuidad y las condiciones de interpretación de los datos.
+| Etapa | Qué aporta | Avance |
+| --- | --- | --- |
+| EDA diagnóstico | Explora registros originales para identificar valores faltantes, huecos y diferencias en la adquisición | Primera exploración ejecutada. El cuaderno de cobertura y huecos está preparado para su ejecución |
+| Reglas de limpieza y prueba en una muestra | Permite probar transformaciones y revisar qué información se conserva o se pierde | Hay un ensayo de remuestreo en una muestra. La revisión de las reglas y el pipeline completo siguen en desarrollo |
+| Partición y preparación reproducible | Separa pacientes entre conjuntos y aplica reglas documentadas de preparación | Implementación y pruebas de separación pendientes |
+| Comprobación posterior a la limpieza | Compara la cobertura, los huecos y la distribución de los datos antes y después del procesamiento | Prevista para los conjuntos de desarrollo |
+| EDA poblacional | Estudia patrones y diferencias dentro del conjunto de entrenamiento ya preparado | Previsto tras verificar el pipeline |
+| Entrenamiento y evaluación | Permite comparar métodos sobre particiones definidas | Etapa posterior |
 
-Una herramienta de software para ese contexto necesita considerar esos aspectos antes de atribuir significado a los resultados. El proyecto sitúa la preparación de datos y la evaluación técnica dentro de un proceso documentado.
+El análisis exploratorio de datos, o **EDA**, se realiza con preguntas distintas según la etapa. La primera exploración sirve para diseñar reglas de limpieza. La comprobación posterior muestra qué efecto tuvieron esas reglas. El EDA poblacional estudia patrones con el conjunto de entrenamiento preparado. El conjunto de prueba se reserva para la evaluación final.
 
-## Objetivos
+## Herramientas y ventajas
 
-- Analizar las necesidades del contexto clínico.
-- Revisar la disponibilidad y las condiciones de los recursos.
-- Preparar herramientas para explorar información temporal.
-- Organizar el desarrollo y su documentación.
-- Definir condiciones de evaluación acordes con el alcance del proyecto.
-
-## Ámbitos del trabajo
-
-| Ámbito | Trabajo que representa |
+| Tecnología | Uso en el proyecto |
 | --- | --- |
-| Contexto clínico | Identificación de necesidades y límites de interpretación |
-| Datos | Revisión de calidad y preparación para análisis |
-| Series temporales | Estudio de información y cambios a lo largo del tiempo |
-| Software | Herramientas para exploración y organización del trabajo |
-| Documentación | Registro de antecedentes, decisiones y evidencias |
+| Python y pandas | Lectura, transformación y análisis de registros |
+| PyArrow y Parquet | Acceso a archivos por columnas para seleccionar la información necesaria |
+| DuckDB | Consultas sobre archivos Parquet para auditar datos sin cargar todos los registros en memoria |
+| JupyterLab, Matplotlib y Seaborn | Exploración de muestras y comparación visual |
+| uv, pytest y Ruff | Entorno reproducible, pruebas y comprobaciones de estilo |
 
-## Tecnologías y competencias
+Los cuadernos permiten inspeccionar pasos y sus salidas. Trasladar las transformaciones acordadas a módulos de Python permitirá repetirlas sobre el conjunto de desarrollo y comprobarlas con pruebas. Las redes convolucionales para series temporales forman parte de la etapa posterior de modelado.
 
-El trabajo se relaciona con Python, herramientas de análisis de datos, series temporales y formación en Machine Learning.
+## Aporte profesional y alcance
 
-El aporte profesional reúne conocimiento clínico, revisión crítica de recursos, análisis exploratorio y organización reproducible de la investigación.
-
-## Estado del proyecto
-
-Existe trabajo de revisión de antecedentes, análisis de recursos y exploración de datos. El desarrollo y la evaluación de las herramientas propuestas continúan en curso.
-
-La existencia de análisis exploratorios no se presenta como un modelo predictivo validado ni como una integración operativa con monitores.
-
-## Alcance de esta presentación
-
-El portafolio describe el área de trabajo y las competencias. El enfoque específico, las fuentes de datos, los procedimientos, los experimentos y los resultados inéditos permanecen reservados.
-
-No se publican registros fisiológicos, identificadores ni salidas individuales de análisis.
-
-## Continuidad del trabajo
-
-Las siguientes etapas corresponden a consolidar el desarrollo y su evaluación técnica, manteniendo la trazabilidad y las condiciones de acceso de los recursos.
-
-La eventual revisión de muestras adicionales requiere una selección autorizada. La presentación no atribuye desempeño predictivo ni validación clínica.
+El trabajo reúne experiencia neonatal, auditoría de datos y diseño de un flujo reproducible de preparación y evaluación. El proyecto se encuentra en la fase de EDA diagnóstico y preparación de la limpieza. Los datos, los criterios específicos de transformación y los resultados inéditos se conservan en la documentación privada de investigación.
 
 [Volver al portafolio](../../README.md)
