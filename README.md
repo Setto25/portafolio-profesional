@@ -6,7 +6,7 @@
 
 Cristian Álamos Rojas combina más de 15 años de experiencia en salud pública y atención neonatal con formación en informática, desarrollo de software y Machine Learning. Su trayectoria vincula el conocimiento del trabajo clínico con el análisis de requisitos, la construcción de aplicaciones y la mejora de procesos.
 
-Este portafolio presenta una selección de desarrollos y líneas de investigación. Las descripciones distinguen aplicaciones, prototipos y trabajo en curso. Los repositorios de desarrollo y los materiales de investigación se mantienen privados.
+Este portafolio presenta una selección de desarrollos y líneas de investigación. Cada README desarrolla el problema, los objetivos, las funciones, la arquitectura general, las tecnologías, el aporte profesional y el estado del trabajo. Las descripciones distinguen aplicaciones, prototipos y trabajo en curso. Los repositorios de desarrollo y los materiales de investigación se mantienen privados.
 
 ## Proyectos de software
 
@@ -24,6 +24,16 @@ Estas presentaciones se limitan al ámbito de trabajo y las competencias involuc
 
 - **[TET-Carina](proyectos/tet-carina/README.md):** investigación aplicada y desarrollo de software en visión computacional para el contexto neonatal.
 - **[Monitorización neonatal](proyectos/monitorizacion-neonatal/README.md):** investigación y preparación de herramientas para analizar información fisiológica neonatal.
+
+## Organización del portafolio
+
+~~~text
+README.md                  Presentación y recorrido de proyectos
+proyectos/                 README técnicos por desarrollo
+assets/                    Portada y esquemas de arquitectura
+~~~
+
+Las fichas de software incorporan esquemas simplificados de sus componentes. Las de investigación describen el contexto, el objetivo de desarrollo y las competencias, manteniendo reservados los procedimientos y resultados inéditos.
 
 ## Perfil técnico
 

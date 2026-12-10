@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-labelledby="title desc">
+<title id="title">EVO 01 DS · Arquitectura general</title><desc id="desc">Interfaces de integración del prototipo de software.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="none" stroke="#45888e" stroke-width="1.5"/></marker></defs>
+<rect x="1" y="1" width="1198" height="398" rx="16" fill="#f5f9fb" stroke="#d7e4eb"/>
+<text x="40" y="46" font-family="Segoe UI,Arial,sans-serif" font-size="23" font-weight="650" fill="#173448">EVO 01 DS · Arquitectura general</text>
+<text x="40" y="76" font-family="Segoe UI,Arial,sans-serif" font-size="15" fill="#526c7b">Interfaces de integración del prototipo de software.</text>
+<path d="M275 225L325 225" fill="none" stroke="#45888e" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M570 225L620 155" fill="none" stroke="#45888e" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M570 225L620 295" fill="none" stroke="#45888e" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M570 225L915 225" fill="none" stroke="#45888e" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="40" y="185" width="235" height="80" rx="10" fill="#ffffff" stroke="#b8ced8"/>
+<rect x="40" y="200" width="4" height="50" rx="2" fill="#208083"/>
+<text x="58" y="214" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" fill="#173448">Clientes</text>
+<text x="58" y="250" font-family="Segoe UI,Arial,sans-serif" font-size="12.5" fill="#526c7b">Conversación y reloj</text>
+<rect x="335" y="185" width="235" height="80" rx="10" fill="#ffffff" stroke="#b8ced8"/>
+<rect x="335" y="200" width="4" height="50" rx="2" fill="#208083"/>
+<text x="353" y="214" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" fill="#173448">Servicio conversacional</text>
+<text x="353" y="250" font-family="Segoe UI,Arial,sans-serif" font-size="12.5" fill="#526c7b">Python · FastAPI</text>
+<rect x="630" y="115" width="235" height="80" rx="10" fill="#ffffff" stroke="#b8ced8"/>
+<rect x="630" y="130" width="4" height="50" rx="2" fill="#208083"/>
+<text x="648" y="144" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" fill="#173448">Memoria local</text>
+<text x="648" y="180" font-family="Segoe UI,Arial,sans-serif" font-size="12.5" fill="#526c7b">SQLite</text>
+<rect x="630" y="255" width="235" height="80" rx="10" fill="#ffffff" stroke="#b8ced8"/>
+<rect x="630" y="270" width="4" height="50" rx="2" fill="#208083"/>
+<text x="648" y="284" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" fill="#173448">Proveedores de IA</text>
+<text x="648" y="320" font-family="Segoe UI,Arial,sans-serif" font-size="12.5" fill="#526c7b">Adaptadores</text>
+<rect x="925" y="185" width="235" height="80" rx="10" fill="#ffffff" stroke="#b8ced8"/>
+<rect x="925" y="200" width="4" height="50" rx="2" fill="#208083"/>
+<text x="943" y="214" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" fill="#173448">Contratos de herramientas</text>
+<text x="943" y="250" font-family="Segoe UI,Arial,sans-serif" font-size="12.5" fill="#526c7b">MCP</text>
+<text x="40" y="374" font-family="Segoe UI,Arial,sans-serif" font-size="13" fill="#526c7b">Vista general simplificada para presentación técnica.</text></svg>
